@@ -1,53 +1,53 @@
-[**English**](README.md) | [简体中文](README.zh-CN.md)
+[**简体中文**](README.md) | [English](README.en.md)
 
-# C/C++ Linux Debugging Labs
+# C/C++ Linux 调试实验（Debugging Labs）
 
-Practical debugging exercises for C/C++ developers working on Linux systems.
+面向在 Linux 系统上开发的 C/C++ 工程师的实战调试练习。
 
-This repository contains intentionally broken programs used to practice debugging with real Linux tools such as GDB, Valgrind, sanitizers, strace, systemd and journalctl.
+本仓库包含一系列**故意埋入 bug** 的程序，用于练习使用真实的 Linux 工具进行调试，例如 GDB、Valgrind、Sanitizer、strace、systemd 和 journalctl。
 
-It is designed for technical training, junior developer coaching and practical debugging methodology.
+它面向技术培训、初级开发者辅导，以及调试方法论的实战教学。
 
-## Topics covered
+## 覆盖的主题
 
-- Segmentation faults
-- Invalid memory access
-- Use-after-free
-- Double free
-- Memory leaks
-- Race conditions
-- Deadlocks
-- Core dumps
+- 段错误（Segmentation fault）
+- 非法内存访问（Invalid memory access）
+- 释放后使用（Use-after-free）
+- 双重释放（Double free）
+- 内存泄漏（Memory leak）
+- 竞态条件（Race condition）
+- 死锁（Deadlock）
+- 核心转储（Core dump）
 - GDB
 - Valgrind
 - AddressSanitizer
 - ThreadSanitizer
 - strace
-- systemd service failures
-- journalctl-based investigation
+- systemd 服务故障
+- 基于 journalctl 的排查
 
-## Why this repository exists
+## 为什么创建这个仓库
 
-Many developers can write code, but struggle when a program crashes, freezes, leaks memory or behaves inconsistently.
+很多开发者能写代码，但当程序崩溃、卡死、内存泄漏或行为不稳定时却无从下手。
 
-These labs teach a structured debugging approach:
+这些实验教授一套结构化的调试方法：
 
-1. Reproduce the issue
-2. Observe the symptoms
-3. Collect evidence
-4. Form hypotheses
-5. Use the right tool
-6. Validate the root cause
-7. Document the fix
+1. 复现问题
+2. 观察症状
+3. 收集证据
+4. 形成假设
+5. 选择合适的工具
+6. 验证根因
+7. 记录修复
 
-The goal is not only to fix bugs, but to learn how to reason from symptoms to evidence.
+目标不只是修 bug，而是学会如何从症状一步步推理到证据。
 
-## Prerequisites
+## 前置条件
 
-Recommended environment:
+推荐环境：
 
 - Linux
-- GCC or Clang
+- GCC 或 Clang
 - Make
 - GDB
 - Valgrind
@@ -55,52 +55,52 @@ Recommended environment:
 - systemd
 - journalctl
 
-Optional but recommended:
+可选但推荐：
 
 - AddressSanitizer
 - ThreadSanitizer
 - CMake
 
-## Current labs
+## 现有实验
 
-| Lab | Topic | Main tool |
+| 实验 | 主题 | 主要工具 |
 |---|---|---|
-| 01 | Segmentation fault | GDB |
-| 02 | Memory leak | Valgrind |
-| 03 | Use-after-free | AddressSanitizer |
+| 01 | 段错误 | GDB |
+| 02 | 内存泄漏 | Valgrind |
+| 03 | 释放后使用 | AddressSanitizer |
 
-## Planned labs
+## 规划中的实验
 
-| Lab | Topic | Main tool |
+| 实验 | 主题 | 主要工具 |
 |---|---|---|
-| 04 | Deadlock | GDB |
-| 05 | Missing file / syscall error | strace |
-| 06 | Crashing Linux service | systemd + journalctl |
+| 04 | 死锁 | GDB |
+| 05 | 文件缺失 / 系统调用错误 | strace |
+| 06 | Linux 服务崩溃 | systemd + journalctl |
 
-## Suggested workflow
+## 建议的工作流程
 
-For each lab:
+每个实验：
 
-1. Build the broken program
-2. Run it and observe the failure
-3. Reproduce the issue reliably
-4. Investigate with the suggested tool
-5. Identify the root cause
-6. Fix the bug
-7. Write a short debugging note
+1. 编译有 bug 的程序
+2. 运行并观察故障
+3. 可靠地复现问题
+4. 使用建议的工具进行排查
+5. 定位根因
+6. 修复 bug
+7. 写一段简短的调试笔记
 
-Example debugging note:
+调试笔记示例：
 
 ```txt
-Symptom:
-Tool used:
-Evidence found:
-Root cause:
-Fix:
-Lesson learned:
+症状（Symptom）：
+使用的工具（Tool used）：
+发现的证据（Evidence found）：
+根因（Root cause）：
+修复（Fix）：
+经验教训（Lesson learned）：
 ```
 
-## Repository structure
+## 仓库结构
 
 ```txt
 cpp-linux-debugging-labs/
@@ -109,24 +109,26 @@ cpp-linux-debugging-labs/
 │   ├── 02-memory-leak-valgrind/
 │   └── 03-use-after-free-asan/
 ├── LICENSE
-└── README.md
+├── README.md
+└── README.en.md
 ```
-Additional labs and documentation are planned and will be added progressively.
 
-## Commercial relevance
+更多实验和文档正在规划中，将逐步补充。
 
-This repository supports:
+## 商业价值
 
-* C/C++ training
-* Linux debugging training
-* junior developer coaching
-* technical rescue preparation
-* embedded Linux reliability fundamentals
+本仓库可用于：
 
-It demonstrates a practical debugging approach based on reproduction, evidence collection, tool-assisted investigation and clear technical documentation.
+* C/C++ 培训
+* Linux 调试培训
+* 初级开发者辅导
+* 技术救援准备
+* 嵌入式 Linux 可靠性基础
 
-## License
+它展示了一套基于复现、证据收集、工具辅助排查和清晰技术文档的实用调试方法。
 
-This project is released under the MIT License.
+## 许可证
 
-The code and exercises are provided for educational purposes and may be reused, modified and adapted with attribution.
+本项目基于 MIT 许可证发布。
+
+代码与练习仅供教学使用，可在注明出处的前提下复用、修改和改编。
