@@ -1,3 +1,5 @@
+[**English**](README.md) | [简体中文](README.zh-CN.md)
+
 # C/C++ Linux Debugging Labs
 
 Practical debugging exercises for C/C++ developers working on Linux systems.

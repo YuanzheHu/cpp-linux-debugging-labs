@@ -1,3 +1,5 @@
+[English](README.md) | [**简体中文**](README.zh-CN.md)
+
 # C/C++ Linux 调试实验（Debugging Labs）
 
 面向在 Linux 系统上开发的 C/C++ 工程师的实战调试练习。
