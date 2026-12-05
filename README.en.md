@@ -68,6 +68,27 @@ Optional but recommended:
 | 02 | Memory leak | Valgrind |
 | 03 | Use-after-free | AddressSanitizer |
 
+## Tools used in the labs
+
+| Tool | Main purpose | Problems it helps solve |
+|---|---|---|
+| CMake | Configure and build the project | Compiles the source into `buggy` and `fixed` executables |
+| GCC/Clang | Compile C code | Finds compiler errors and warnings, and generates debug information |
+| GDB | Runtime debugger | Inspects crash locations, call stacks, variables and pointers |
+| `coredumpctl` | Inspect core dumps after a crash | Performs post-mortem analysis of an already terminated program |
+| Valgrind Memcheck | Dynamic memory checking | Finds memory leaks, invalid accesses and uninitialized memory |
+| CTest | Automates tests and Valgrind runs | Integrates memory checks into automated verification |
+| AddressSanitizer | Adds memory checks during compilation | Detects use-after-free and out-of-bounds accesses |
+
+A simple way to remember the tools:
+
+```text
+GDB: The program crashed; I want to investigate it live.
+coredumpctl: The program already crashed; I want to investigate it afterwards.
+Valgrind: Where did the program allocate memory without releasing it?
+AddressSanitizer: Where did the program access memory it should not access?
+```
+
 ## Planned labs
 
 | Lab | Topic | Main tool |
