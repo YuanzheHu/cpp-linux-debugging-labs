@@ -36,8 +36,8 @@ lab 03 also adds `-fsanitize=address -fno-omit-frame-pointer`.
 ## Architecture
 
 - `labs/<NN>-<topic>-<tool>/` — one self-contained lab per directory, each containing:
-  - `buggy.c` — the program with the intentional defect
-  - `fixed.c` — the corrected version
+  - `buggy.c` or `buggy.cpp` — the program with the intentional defect
+  - `fixed.c` or `fixed.cpp` — the corrected version
   - `CMakeLists.txt` — builds both into executables named `buggy` and `fixed` (under `build/`)
   - `README.md` — the full teaching material (bug description, build/run steps, debug workflow, root cause, key lesson)
 - `README.md` — Simplified Chinese (the default/primary); `README.en.md` — English translation.
@@ -48,8 +48,8 @@ build artifacts, not source (see `labs/01-segfault-gdb/.gitignore`).
 
 ## Conventions
 
-- All current sources are **C (C11)**, despite "cpp" in the repo name — that name refers to C/C++ broadly.
+- Labs 01-03 currently use **C (C11)**. Lab 04 uses **C++ (C++17)** to teach `std::thread` and `std::mutex`; the repository name refers to C/C++ broadly.
 - Every `.c` file carries an SPDX header (`SPDX-License-Identifier: MIT`) with an "Ava Info Conseils" author block.
 - Documentation is bilingual. When you add or change README/lab prose, update both `README.md` (中文) and `README.en.md` (English).
-- New labs: create `labs/<NN>-<topic>-<tool>/` and mirror the existing lab's structure and README sections. Labs 04 (deadlock/GDB), 05 (strace), and 06 (systemd + journalctl) are planned in the README but not yet created.
+- New labs: create `labs/<NN>-<topic>-<tool>/` and mirror the existing lab's structure and README sections. Labs 05 (strace) and 06 (systemd + journalctl) are planned in the README but not yet created.
 - A unifying 7-step debugging methodology underlies every lab: reproduce → observe symptoms → gather evidence → hypothesize → pick a tool → verify root cause → document the fix.

@@ -67,6 +67,7 @@
 | 01 | 段错误 | GDB |
 | 02 | 内存泄漏 | Valgrind |
 | 03 | 释放后使用 | AddressSanitizer |
+| 04 | 死锁 | GDB |
 
 ## 实验中使用的工具
 
@@ -93,7 +94,6 @@ AddressSanitizer：程序哪里访问了不应该访问的内存？
 
 | 实验 | 主题 | 主要工具 |
 |---|---|---|
-| 04 | 死锁 | GDB |
 | 05 | 文件缺失 / 系统调用错误 | strace |
 | 06 | Linux 服务崩溃 | systemd + journalctl |
 

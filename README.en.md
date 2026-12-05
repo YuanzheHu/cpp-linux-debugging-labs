@@ -67,6 +67,7 @@ Optional but recommended:
 | 01 | Segmentation fault | GDB |
 | 02 | Memory leak | Valgrind |
 | 03 | Use-after-free | AddressSanitizer |
+| 04 | Deadlock | GDB |
 
 ## Tools used in the labs
 
@@ -93,7 +94,6 @@ AddressSanitizer: Where did the program access memory it should not access?
 
 | Lab | Topic | Main tool |
 |---|---|---|
-| 04 | Deadlock | GDB |
 | 05 | Missing file / syscall error | strace |
 | 06 | Crashing Linux service | systemd + journalctl |
 
