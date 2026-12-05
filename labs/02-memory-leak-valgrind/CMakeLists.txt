@@ -12,3 +12,8 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 
 add_executable(buggy buggy.c)
 add_executable(fixed fixed.c)
+
+# Register both binaries as CTest tests so `ctest -T memcheck` can run them under Valgrind.
+include(CTest)
+add_test(NAME buggy_run COMMAND buggy)
+add_test(NAME fixed_run COMMAND fixed)
