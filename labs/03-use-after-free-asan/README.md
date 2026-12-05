@@ -31,39 +31,42 @@ This is called a use-after-free.
 ```text
 buggy.c   - Program with an intentional use-after-free bug
 fixed.c   - Corrected version with proper memory lifetime handling
-Makefile  - Builds both versions with AddressSanitizer enabled
+CMakeLists.txt - Builds both versions with AddressSanitizer enabled
 ```
 
 ## Build
 
 ```bash
-make
+cmake -B build
+cmake --build build
 ```
 
-This creates two executables:
+This creates two executables under `build/`:
 
 ```text
-buggy
-fixed
+build/buggy
+build/fixed
 ```
 
-The programs are compiled with debugging symbols and AddressSanitizer using:
+The programs are compiled with debugging symbols and AddressSanitizer.
+
+The CMake build uses a `Debug` build type by default, which enables `-g -O0`.
+`CMakeLists.txt` additionally sets these flags:
 
 ```text
--g -O0 -fsanitize=address -fno-omit-frame-pointer
+-Wall -Wextra -Wpedantic -fsanitize=address -fno-omit-frame-pointer
 ```
 
 These flags make the AddressSanitizer report easier to understand:
 
-* `-g` adds debug symbols, so the report can show source file names and line numbers
-* `-O0` disables compiler optimizations, which keeps the code easier to debug
+* `-Wall -Wextra -Wpedantic` enable additional compiler warnings
 * `-fsanitize=address` enables AddressSanitizer
 * `-fno-omit-frame-pointer` improves the quality of stack traces
 
 ## Run the buggy program
 
 ```bash
-./buggy
+./build/buggy
 ```
 
 Expected result:
@@ -122,7 +125,7 @@ The pointer value still exists, but it is no longer valid.
 ## Run the fixed program
 
 ```bash
-./fixed
+./build/fixed
 ```
 
 Expected result:
@@ -142,7 +145,7 @@ The fixed version prints the session summary while the allocated memory is still
 ## Clean build files
 
 ```bash
-make clean
+rm -rf build
 ```
 
 ## Key lesson

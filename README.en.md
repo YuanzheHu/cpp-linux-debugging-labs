@@ -48,7 +48,7 @@ Recommended environment:
 
 - Linux
 - GCC or Clang
-- Make
+- CMake
 - GDB
 - Valgrind
 - strace
@@ -59,7 +59,6 @@ Optional but recommended:
 
 - AddressSanitizer
 - ThreadSanitizer
-- CMake
 
 ## Current labs
 

@@ -48,7 +48,7 @@
 
 - Linux
 - GCC 或 Clang
-- Make
+- CMake
 - GDB
 - Valgrind
 - strace
@@ -59,7 +59,6 @@
 
 - AddressSanitizer
 - ThreadSanitizer
-- CMake
 
 ## 现有实验
 

@@ -29,26 +29,27 @@ This causes a segmentation fault.
 ```text
 buggy.c   - Program with an intentional NULL pointer dereference
 fixed.c   - Corrected version with proper NULL checking
-Makefile  - Builds both versions
+CMakeLists.txt - Builds both versions
 ```
 
 ## Build
 
 ```bash
-make
+cmake -B build
+cmake --build build
 ```
 
-This creates two executables:
+This creates two executables under `build/`:
 
 ```text
-buggy
-fixed
+build/buggy
+build/fixed
 ```
 
 ## Run the buggy program
 
 ```bash
-./buggy
+./build/buggy
 ```
 
 Expected result:
@@ -65,7 +66,7 @@ The exact output may vary depending on your system.
 Start GDB:
 
 ```bash
-gdb ./buggy
+gdb ./build/buggy
 ```
 
 Inside GDB:
@@ -130,7 +131,7 @@ If `device` is `NULL`, calling `print_device_report(device)` leads to invalid me
 ## Run the fixed program
 
 ```bash
-./fixed
+./build/fixed
 ```
 
 Expected result:
@@ -145,7 +146,7 @@ The fixed version checks whether the pointer is `NULL` before using it.
 ## Clean build files
 
 ```bash
-make clean
+rm -rf build
 ```
 
 ## Key lesson

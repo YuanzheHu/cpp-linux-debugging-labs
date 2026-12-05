@@ -28,26 +28,27 @@ The program finishes without crashing, but Valgrind reports a memory leak.
 ```text
 buggy.c   - Program with an intentional memory leak
 fixed.c   - Corrected version with proper memory cleanup
-Makefile  - Builds both versions
+CMakeLists.txt - Builds both versions
 ```
 
 ## Build
 
 ```bash
-make
+cmake -B build
+cmake --build build
 ```
 
-This creates two executables:
+This creates two executables under `build/`:
 
 ```text
-buggy
-fixed
+build/buggy
+build/fixed
 ```
 
 ## Run the buggy program normally
 
 ```bash
-./buggy
+./build/buggy
 ```
 
 Expected result:
@@ -68,7 +69,7 @@ The program appears to work correctly.
 ## Run with Valgrind
 
 ```bash
-valgrind --leak-check=full --show-leak-kinds=all ./buggy
+valgrind --leak-check=full --show-leak-kinds=all ./build/buggy
 ```
 
 Expected result:
@@ -112,7 +113,7 @@ The buggy version forgets this step.
 ## Run the fixed program with Valgrind
 
 ```bash
-valgrind --leak-check=full --show-leak-kinds=all ./fixed
+valgrind --leak-check=full --show-leak-kinds=all ./build/fixed
 ```
 
 Expected result:
@@ -126,7 +127,7 @@ The fixed version releases the memory with `free(readings)` after the allocated 
 ## Clean build files
 
 ```bash
-make clean
+rm -rf build
 ```
 
 ## Key lesson
